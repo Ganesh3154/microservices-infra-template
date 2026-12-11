@@ -1,0 +1,5 @@
+# The state bucket is passed at init: -backend-config="bucket=$TF_STATE_BUCKET".
+# region is the state bucket's region.
+key          = "stack/development.tfstate"
+region       = "us-east-1"
+use_lockfile = true

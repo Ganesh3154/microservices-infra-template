@@ -1,0 +1,18 @@
+# Copy to <env>.local.tfvars (git-ignored) and pass it after the shared file:
+#   -var-file=envs/<env>.tfvars -var-file=envs/<env>.local.tfvars
+#
+# IDs: gh api users/<owner> --jq .id   and   gh api repos/<owner>/<repo> --jq .id
+
+github_owner = { name = "<owner>", id = 0 }
+
+spa_repository = { name = "<spa-repo>", id = 0 }
+bff_repository = { name = "<bff-repo>", id = 0 }
+
+# One per entry in services, under the same key.
+service_repositories = {
+  core = { name = "<core-repo>", id = 0 }
+}
+
+# Optional SSH bastion for database access. Leave out for no bastion.
+# bastion_allowed_cidrs = ["203.0.113.7/32"]
+# bastion_public_key    = "ssh-ed25519 AAAA..."
